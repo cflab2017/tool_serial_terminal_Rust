@@ -340,19 +340,42 @@ impl SerialApp {
     fn ingest_rx(&mut self, mut bytes: Vec<u8>) {
         self.rx_bytes += bytes.len() as u64;
         self.rx_partial.append(&mut bytes);
-        loop {
-            if let Some(pos) = self.rx_partial.iter().position(|&b| b == b'\n') {
-                let mut line: Vec<u8> = self.rx_partial.drain(..=pos).collect();
-                line.pop(); // remove '\n'
-                if line.last() == Some(&b'\r') {
-                    line.pop();
+
+        match self.display_mode {
+            DisplayMode::Ascii => {
+                // Split on '\n' — the natural line boundary for text streams.
+                loop {
+                    if let Some(pos) =
+                        self.rx_partial.iter().position(|&b| b == b'\n')
+                    {
+                        let mut line: Vec<u8> =
+                            self.rx_partial.drain(..=pos).collect();
+                        line.pop(); // remove '\n'
+                        if line.last() == Some(&b'\r') {
+                            line.pop();
+                        }
+                        self.push_rx_line(line);
+                    } else {
+                        break;
+                    }
                 }
-                self.push_rx_line(line);
-            } else {
-                break;
+            }
+            DisplayMode::Hex => {
+                // Do NOT treat 0x0A / 0x0D as line boundaries — in a HEX
+                // protocol they are just data. When no idle-split is set,
+                // flush each worker batch as one line so the hex dump has
+                // some structure without breaking mid-frame. With idle-split
+                // enabled, maybe_idle_split() on the UI thread handles it.
+                if self.rx_idle_ms == 0 && !self.rx_partial.is_empty() {
+                    let flush = std::mem::take(&mut self.rx_partial);
+                    self.push_rx_line(flush);
+                }
             }
         }
-        // Flush huge partial buffers so the user sees data even without newlines.
+
+        // Safety flush: never let the partial buffer grow unbounded when
+        // nothing (no newline, no idle timeout, no display flush) is
+        // consuming it.
         if self.rx_partial.len() > 4096 {
             let flush = std::mem::take(&mut self.rx_partial);
             self.push_rx_line(flush);
