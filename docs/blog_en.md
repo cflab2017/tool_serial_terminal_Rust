@@ -245,4 +245,4 @@ away and leave the actual serial terminal on one screen.
 Feedback, issues, and PRs welcome.
 ([GitHub Issues](https://github.com/cflab2017/tool_serial_terminal_Rust/issues))
 
-— **Joseph.han** · [coding-now.com](https://coding-now.com)
+— [coding-now.com](https://coding-now.com)

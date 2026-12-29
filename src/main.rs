@@ -2098,7 +2098,7 @@ fn main() -> eframe::Result<()> {
     };
 
     let title = format!(
-        "{} v{}  ·  by Joseph.han  ·  coding-now.com",
+        "{} v{}  ·  coding-now.com",
         APP_NAME, APP_VERSION
     );
     let native_options = eframe::NativeOptions {

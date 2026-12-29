@@ -236,4 +236,4 @@ cargo build --release         # → target/release/cnterminal.exe
 
 피드백/이슈/PR 환영합니다. ([GitHub Issues](https://github.com/cflab2017/tool_serial_terminal_Rust/issues))
 
-— **Joseph.han** · [coding-now.com](https://coding-now.com)
+— [coding-now.com](https://coding-now.com)

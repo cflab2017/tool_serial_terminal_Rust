@@ -120,5 +120,5 @@ cargo build --release
 
 ## License / author
 
-- **Joseph.han** · [coding-now.com](https://coding-now.com)
+- [coding-now.com](https://coding-now.com)
 - Issues / pull requests welcome.

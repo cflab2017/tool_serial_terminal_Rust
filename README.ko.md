@@ -120,5 +120,5 @@ cargo build --release
 
 ## 라이선스 / 제작자
 
-- **Joseph.han** · [coding-now.com](https://coding-now.com)
+- [coding-now.com](https://coding-now.com)
 - Issues / Pull requests welcome.
